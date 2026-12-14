@@ -20,4 +20,6 @@ for src in "$ROOT"/src/*/*.cpp "$ROOT"/tests/*.cpp; do
 done
 wait
 "$CXX" -fsanitize=address,undefined -pthread "${objs[@]}" -o "$OUT/fd_tests"
+# The benchmark and example are not run here, but must compile warning-free with this compiler too.
+"$CXX" "${FLAGS[@]}" -fsyntax-only "$ROOT/bench/fd_bench.cpp" "$ROOT/examples/minimal_character.cpp"
 ASAN_OPTIONS=detect_leaks=1:abort_on_error=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 "$OUT/fd_tests"

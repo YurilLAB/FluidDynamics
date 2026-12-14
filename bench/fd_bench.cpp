@@ -462,7 +462,7 @@ void bench_stability(const Skeleton& s, const anim::AnimationClip* clips, const 
   const std::string k = physics ? "stability_" : "stability_nophys_";
   record(k + "invalid_poses", invalid);
   record(k + "pipeline_faults", c.pipe.fault_count());
-  record(k + "max_angular_speed", worst_rot);
+  record(k + "max_angular_speed", static_cast<double>(worst_rot));
 }
 
 void bench_motion(const Skeleton& s, const anim::AnimationClip* clips) {
