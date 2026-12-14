@@ -92,7 +92,7 @@ Status MotionDatabase::build(const Skeleton& s, std::vector<ClipEntry> clips, co
     double var = 0.0;
     for (std::size_t f = 0; f < frames; ++f) {
       for (int i = g.begin; i < g.end; ++i) {
-        const double d = raw_[f * kFeatureStride + static_cast<std::size_t>(i)] - mean_[static_cast<std::size_t>(i)];
+        const double d = static_cast<double>(raw_[f * kFeatureStride + static_cast<std::size_t>(i)] - mean_[static_cast<std::size_t>(i)]);
         var += d * d;
       }
     }
@@ -100,7 +100,10 @@ Status MotionDatabase::build(const Skeleton& s, std::vector<ClipEntry> clips, co
     for (int i = g.begin; i < g.end; ++i) scale_[static_cast<std::size_t>(i)] = settings.*(g.weight) / std::max(stdev, 1e-4f);
   }
   data_.resize(raw_.size());
-  for (std::size_t f = 0; f < frames; ++f) normalize_query({&raw_[f * kFeatureStride], kFeatureStride}, {&data_[f * kFeatureStride], kFeatureStride});
+  for (std::size_t f = 0; f < frames; ++f) {
+    normalize_query(std::span<const float>(raw_.data() + f * kFeatureStride, kFeatureStride),
+                    std::span<float>(data_.data() + f * kFeatureStride, kFeatureStride));
+  }
   return Status::ok();
 }
 
@@ -112,8 +115,12 @@ std::size_t MotionDatabase::nearest_frame(int clip, float time) const {
   return begin + static_cast<std::size_t>(std::clamp<long>(k, 0, static_cast<long>(end - begin) - 1));
 }
 
-std::span<const float> MotionDatabase::features(std::size_t f) const { return {&data_[f * kFeatureStride], kFeatureStride}; }
-std::span<const float> MotionDatabase::raw_features(std::size_t f) const { return {&raw_[f * kFeatureStride], kFeatureStride}; }
+std::span<const float> MotionDatabase::features(std::size_t f) const {
+  return std::span<const float>(data_.data() + f * kFeatureStride, kFeatureStride);
+}
+std::span<const float> MotionDatabase::raw_features(std::size_t f) const {
+  return std::span<const float>(raw_.data() + f * kFeatureStride, kFeatureStride);
+}
 
 void MotionDatabase::normalize_query(std::span<const float> raw, std::span<float> out) const {
   for (std::size_t i = 0; i < static_cast<std::size_t>(kFeatureStride); ++i) out[i] = (raw[i] - mean_[i]) * scale_[i];

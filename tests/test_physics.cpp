@@ -50,6 +50,7 @@ struct Sim {
 
 TEST_CASE("physics/zero physics weight leaves the animation untouched") {
   Sim sim;
+  sim.phys.set_base_weights(BoneMask{});  // empty = no physics, not a full ragdoll
   for (int i = 0; i < 20; ++i) sim.step();
   for (std::size_t i = 0; i < sim.model.size(); ++i) CHECK(near_equal(sim.model[i], sim.anim_model[i], 1e-6f));
   CHECK(sim.phys.ragdoll.particles().size() == 24);  // 50 bones - root, head_end, 24 finger bones

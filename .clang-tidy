@@ -1,0 +1,20 @@
+---
+# Bug-finding and performance checks. Style checks are left to .clang-format and review.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-implicit-widening-of-multiplication-result,
+  clang-analyzer-*,
+  performance-*,
+  -performance-enum-size,
+  misc-redundant-expression,
+  misc-misplaced-const,
+  modernize-use-override,
+  modernize-use-nullptr,
+  readability-container-size-empty,
+  readability-redundant-smartptr-get
+WarningsAsErrors: ''
+HeaderFilterRegex: 'include/fd/.*'
+...

@@ -26,6 +26,8 @@ class PhysicalAnimation final : public PoseModifier {
   std::vector<CapsuleCollider> capsules;
   float weight_halflife = 0.08f;  // how quickly physics weights follow their targets
 
+  /// Resting physics weight per bone. Unlike masks elsewhere, an empty mask here means "no
+  /// physics" (all 0), never "everything fully simulated" — use go_limp() for that.
   void set_base_weights(BoneMask weights) { base_ = std::move(weights); }
   /// Impulse at `bone` (world, kg m/s); weights within `spread` bones rise to `strength`.
   void hit(BoneIndex bone, Vec3 impulse, float strength = 1.0f, int spread = 2, float recovery_seconds = 1.0f);

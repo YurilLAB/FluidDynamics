@@ -12,8 +12,8 @@ void ModifierPipeline::add(PoseModifier* m) {
 }
 
 PoseModifier* ModifierPipeline::add(std::unique_ptr<PoseModifier> m) {
-  PoseModifier* raw = m.get();
   owned_.push_back(std::move(m));
+  PoseModifier* raw = owned_.back().get();  // owned by owned_ from here on
   add(raw);
   return raw;
 }
@@ -42,7 +42,7 @@ void ModifierPipeline::run(PoseContext& ctx) {
   for (std::size_t k = 0; k < order_.size(); ++k) {
     PoseModifier& m = *order_[k];
     ModifierReport& r = reports_[k];
-    r = ModifierReport{m.name(), false, false, 0, 0.0f};
+    r = ModifierReport{m.name(), &m, false, false, 0, 0.0f};
     const float w = saturate(m.weight);
     if (!m.enabled || w <= 0.0f) continue;
 

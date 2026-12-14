@@ -33,7 +33,7 @@ struct Goal {
   float softness = 0.0f;             // two-bone only
   Vec3 bend_hint = Vec3::zero();     // two-bone only, model space
   float max_step_angle = kPi;        // CCD only
-  std::vector<JointLimit> limits;    // FABRIK/CCD: empty or one per chain bone
+  std::vector<JointLimit> limits;    // FABRIK/CCD: empty or one per chain bone (other sizes are ignored)
 
   SolveResult last_result;           // written by IKRig::apply
 };

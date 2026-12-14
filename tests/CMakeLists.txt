@@ -17,3 +17,9 @@ fd_apply_compiler_options(fd_tests)
 foreach(suite core skeleton anim attach ik procedural physics interaction retarget motion alloc)
   add_test(NAME ${suite} COMMAND fd_tests "${suite}/")
 endforeach()
+
+# The README example, compiled and run so the documentation cannot drift from the API.
+add_executable(fd_example_minimal ${PROJECT_SOURCE_DIR}/examples/minimal_character.cpp)
+target_link_libraries(fd_example_minimal PRIVATE fd::all)
+fd_apply_compiler_options(fd_example_minimal)
+add_test(NAME example_minimal COMMAND fd_example_minimal)

@@ -19,9 +19,21 @@
 #include "fd/procedural/locomotion.hpp"
 #include "fd_test.hpp"
 
+// AddressSanitizer replaces operator new itself; counting is impossible there, so this test
+// skips under ASan (the plain and MSVC builds run it).
+#if defined(__SANITIZE_ADDRESS__)
+#define FD_UNDER_ASAN 1
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#define FD_UNDER_ASAN 1
+#endif
+#endif
+
 namespace {
 std::atomic<long long> g_allocations{0};
 }
+
+#ifndef FD_UNDER_ASAN
 
 // The replacements below pair malloc/free on purpose; GCC cannot see that operator new is ours.
 #if defined(__GNUC__) && !defined(__clang__)
@@ -38,10 +50,15 @@ void operator delete(void* p) noexcept { std::free(p); }
 void operator delete[](void* p) noexcept { std::free(p); }
 void operator delete(void* p, std::size_t) noexcept { std::free(p); }
 void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+#endif
 
 using namespace fd;
 
 TEST_CASE("alloc/a warmed-up full character frame performs no heap allocations") {
+#ifdef FD_UNDER_ASAN
+  std::printf("    skipped: AddressSanitizer owns operator new\n");
+  return;
+#endif
   const Skeleton s = rigs::humanoid(rigs::BindStyle::BoneAligned);
   auto b = [&](const char* n) { return s.find(n); };
   const anim::AnimationClip idle = rigs::idle_clip(s);

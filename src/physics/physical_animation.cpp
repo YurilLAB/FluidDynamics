@@ -58,7 +58,8 @@ void PhysicalAnimation::apply(PoseContext& ctx) {
     Hit& h = hits_[static_cast<std::size_t>(p.bone)];
     const float hit_w = h.remaining > 0.0f ? h.peak * (h.remaining / h.duration) : 0.0f;
     h.remaining = std::max(0.0f, h.remaining - ctx.dt);
-    const float target = limp_ ? 1.0f : std::max(base_.weight(p.bone), hit_w);
+    const float base = base_.empty() ? 0.0f : base_.weight(p.bone);
+    const float target = limp_ ? 1.0f : std::max(base, hit_w);
     // Rise at once (an impact must act this frame), settle back smoothly.
     const float w = target > p.weight ? target : p.weight + (target - p.weight) * alpha;
     ragdoll.set_weight(p.bone, w < 1e-3f ? 0.0f : w);

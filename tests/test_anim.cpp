@@ -186,6 +186,7 @@ TEST_CASE("anim/layer stack: masked override, timed blends and additive layers")
   const int up = stack.add_layer({"upper", &upper, LayerMode::Override, BoneMask::subtree(s, s.find("clavicle_l")), 0.0f, {}});
   const int add = stack.add_layer({"lean", &lean_player, LayerMode::Additive, {}, 0.0f, {}});
   CHECK(stack.find("lean") == add);
+  CHECK(stack.name(up) == "upper");
 
   std::vector<Transform> out(s.bone_count()), ref(s.bone_count());
   stack.evaluate(out);

@@ -47,6 +47,7 @@ class PoseModifier {
 
 struct ModifierReport {
   std::string_view name;
+  const PoseModifier* modifier = nullptr;  // identifies the modifier even when names repeat
   bool applied = false;
   bool reverted = false;      // produced non-finite values; input restored
   int clamped_bones = 0;      // bones limited by max_rotation_delta
@@ -61,6 +62,8 @@ class ModifierPipeline {
   PoseModifier* add(std::unique_ptr<PoseModifier> m);
   bool remove(PoseModifier* m);
   std::size_t size() const { return order_.size(); }
+  /// Modifiers in run order (as of the last run; priorities are re-sorted every run).
+  std::span<PoseModifier* const> modifiers() const { return order_; }
 
   void run(PoseContext& ctx);
 

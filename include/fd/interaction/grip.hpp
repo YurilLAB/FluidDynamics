@@ -72,7 +72,7 @@ class GripController final : public PoseModifier {
   void set_target(Hand hand, const GripTarget& target);
   float grip_weight(Hand hand) const { return hands_[static_cast<int>(hand)].weight; }
   /// World frame the palm is being driven to (valid while the weight is > 0).
-  Transform palm_goal(Hand hand) const { return hands_[static_cast<int>(hand)].goal; }
+  const Transform& palm_goal(Hand hand) const { return hands_[static_cast<int>(hand)].goal; }
   float finger_error(Hand hand) const { return hands_[static_cast<int>(hand)].finger_error; }
 
   std::string_view name() const override { return "grip"; }

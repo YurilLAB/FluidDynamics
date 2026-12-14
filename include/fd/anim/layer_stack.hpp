@@ -34,6 +34,7 @@ class LayerStack {
   int find(std::string_view name) const;
   std::size_t size() const { return layers_.size(); }
 
+  const std::string& name(int layer) const { return layers_[static_cast<std::size_t>(layer)].desc.name; }
   float weight(int layer) const { return layers_[static_cast<std::size_t>(layer)].weight; }
   /// Sets the weight immediately.
   void set_weight(int layer, float w);

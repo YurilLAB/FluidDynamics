@@ -1,0 +1,60 @@
+FluidDynamics benchmarks (simd: SSE2)
+
+== pose blending: SIMD vs scalar (50-bone humanoid)
+  simd    215.1 ns/pose   scalar    321.4 ns/pose   speed-up 1.49x
+
+== IK accuracy, convergence and cost
+  two-bone   mean error 2.47e-07 m   max error 9.53e-06 m      2353 ns/solve (incl. pose reset)
+  8-segment chain, 5000 random reachable targets, tolerance 1 mm:
+    solver         converged   mean it    max it    mean err   ns/solve
+    fabrik            100.0%       5.0        60  4.65e-04 m       3093
+    ccd                98.4%      28.9       200  6.88e-04 m      49134
+    fabrik+limits      82.5%      28.6       192  2.47e-02 m      44943
+    ccd+limits         85.9%      45.5       200  2.37e-02 m     107953
+  iterations to 1 mm by target distance (fraction of chain length):
+    dist        0.20    0.40    0.60    0.80    0.90    0.97
+    fabrik       2.4     1.5     2.8     6.9    13.9    45.6
+    ccd          2.8     7.7    20.9    54.9    84.0   253.5
+
+== full character frame: cost per stage (humanoid, all systems on)
+  animation (sm+layers)      1.33 us
+  local->model               0.84 us
+  lean                       1.75 us
+  balance                    3.26 us
+  foot_placement             3.60 us
+  ik_rig                     2.35 us
+  aim                        3.57 us
+  physics                   13.74 us
+  total                     30.44 us  (0.18% of a 60 Hz frame)
+
+== crowd scaling: N characters, serial vs JobSystem (no physics)
+  worker threads: 11 (+ caller)
+       N    serial ms  parallel ms  speed-up    identical
+       1        0.020        0.019     1.05x          yes
+      16        0.318        0.136     2.34x          yes
+      64        1.205        0.243     4.96x          yes
+     256        4.874        0.718     6.79x          yes
+    1024       20.706        2.703     7.66x          yes
+
+== memory
+  character instance (all systems, after warm-up): 31.8 KiB in 105 allocations
+  heap allocations during 600 steady-state frames: 0
+  pose buffer: 2000 bytes per pose (50 bones x 40 B)
+  3 locomotion clips (shared): 56.4 KiB
+
+== stability: long run, no physics
+  20000 frames: invalid poses 0, pipeline faults 0, max pelvis speed 1.80 m/s
+  max local angular speed 24.6 rad/s (calf_r, frame 10260)
+
+== stability: long run, every system on, periodic hits
+  20000 frames: invalid poses 0, pipeline faults 0, max pelvis speed 1.80 m/s
+  max local angular speed 80.5 rad/s (spine_03, frame 11748)
+
+== motion matching search: SIMD vs scalar by database size
+     frames      simd us    scalar us  speed-up
+        144         0.64         1.31     2.05x
+       1440         4.25        13.16     3.10x
+      14400        43.38       131.98     3.04x
+      57600       236.16       558.15     2.36x
+
+wrote docs\bench_results.json

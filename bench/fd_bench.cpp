@@ -12,6 +12,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <functional>
 #include <memory>
 #include <new>
@@ -516,11 +517,9 @@ int main(int argc, char** argv) {
   bench_stability(s, clips, ground, true);
   bench_motion(s, clips);
   if (json_path != nullptr) {
-    if (FILE* f = std::fopen(json_path, "w")) {
-      std::fprintf(f, "{\n%s\n}\n", g_json.c_str());
-      std::fclose(f);
-      std::printf("\nwrote %s\n", json_path);
-    }
+    std::ofstream f(json_path);
+    f << "{\n" << g_json << "\n}\n";
+    std::printf(f ? "\nwrote %s\n" : "\ncould not write %s\n", json_path);
   }
   return 0;
 }

@@ -195,6 +195,8 @@ TEST_CASE("skeleton/modifier pipeline: order, weight, clamp and NaN revert") {
   pipe.add(&b);
   pipe.run(ctx);
   CHECK(log == 21);  // b (priority -1) before a
+  CHECK(pipe.modifiers()[0] == &b);
+  CHECK(pipe.last_reports()[1].modifier == &a);
 
   // Weight 0.5 gives half the rotation.
   reset();
