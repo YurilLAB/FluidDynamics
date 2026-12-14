@@ -32,6 +32,9 @@ jobs:
       - name: Benchmarks (quick)
         if: matrix.sanitize == ''
         run: build/bench/fd_bench --quick
+      - name: Quality audit
+        if: matrix.sanitize == ''
+        run: build/bench/fd_quality
 
   windows-msvc:
     runs-on: windows-latest

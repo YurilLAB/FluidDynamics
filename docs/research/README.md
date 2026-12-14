@@ -1,6 +1,15 @@
 # Research notes
 
 What existing engines and papers do, what we took from them, and where FluidDynamics differs.
+
+Deep dives, each ending in a recommended design, acceptance tests and references:
+
+* [Hands and grips](hands.md) — grasp types, pose libraries, finger contact, reaching
+* [Feet and terrain](feet_and_terrain.md) — foot locking, contact curves, stride warping, stairs, balance
+* [Physical animation](physical_animation.md) — joint limits, PD motors, stumbling, falling, get-up
+* [Authoring and the quality bar](authoring_and_quality.md) — inertialization, clip data, tuning, record and replay
+
+The measured gap and the resulting plan are in [QUALITY.md](../QUALITY.md).
 The goal is not to copy any implementation but to understand the trade-offs and leave room for
 the next step.
 

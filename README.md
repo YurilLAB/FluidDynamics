@@ -46,6 +46,23 @@ invalid values — so systems can be combined without destabilising each other.
 
 Details: [benchmarks](docs/BENCHMARKS.md) · [roadmap with statuses](docs/ROADMAP.md).
 
+## Not AAA yet
+
+Fast and stable is not the same as looking right. A quality audit (`bench/fd_quality`)
+measures what players see, and every measure misses its target:
+
+![distance from target](docs/images/quality_gap.svg)
+
+The [quality review](docs/QUALITY.md) explains each cause and lays out the milestones that fix
+them:
+* feet that lock to the ground;
+* rigid-body ragdolls with real joints and motors;
+* stumbling, protective falls and get-ups;
+* grasp-aware hands;
+* data-driven authoring.
+
+It draws on four research reports in [docs/research](docs/research/README.md).
+
 ## Quick start
 
 ```
@@ -126,5 +143,6 @@ runs on a development machine (charts, mutation testing) and never ships.
 * [Architecture](docs/ARCHITECTURE.md) — layering, frame flow, conventions, threading, determinism, memory
 * [Decisions](docs/DECISIONS.md) — why things are the way they are, and what was considered
 * [Research notes](docs/research/README.md) — Unreal, Unity, IK, motion matching, physics-based animation
+* [Quality review](docs/QUALITY.md) — measured distance from AAA and the plan to close it
 * [Roadmap](docs/ROADMAP.md) — every feature with an honest status and its evidence
 * [Benchmarks](docs/BENCHMARKS.md) · [Coding standards](docs/CODING_STANDARDS.md)
